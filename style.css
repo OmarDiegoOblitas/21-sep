@@ -1,0 +1,174 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Arial', sans-serif;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    position: relative;
+}
+
+.sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* Estrellas estáticas */
+.star {
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #fff;
+    position: absolute;
+    top: 15%; 
+    left: 70%;
+    animation: twinkle 2s infinite ease-in-out;
+}
+
+.star-2 {
+    width: 1px;
+    height: 1px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #fff;
+    position: absolute;
+    animation: twinkle 3s infinite ease-in-out;
+    top: 25%; 
+    left: 10%;
+}
+
+.star-3 {
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #fff;
+    position: absolute;
+    animation: twinkle 2.5s infinite ease-in-out;
+    top: 50%; 
+    left: 85%;
+}
+
+/* Cometas / Estrellas fugaces */
+.shooting-star, .shooting-star-2, .shooting-star-3 {
+    position: absolute;
+    height: 3px; /* Grosor de la cola del cometa */
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff); /* Degradado para la cola */
+    border-radius: 50%; /* Forma redondeada para el "cuerpo" inicial */
+    box-shadow: 0 0 20px #fff; /* Brillo alrededor del cometa */
+    transform: rotate(45deg); /* Rotación para la dirección diagonal */
+    animation: shoot 8s infinite linear; /* Duración y repetición */
+    opacity: 0; /* Empieza invisible */
+    z-index: 8; /* Asegura que estén por encima del cielo */
+}
+
+.shooting-star {
+    width: 80px; /* Tamaño del primer cometa */
+    top: -10%; /* Empieza fuera de la vista superior */
+    left: -10%; /* Empieza fuera de la vista izquierda */
+    animation-delay: 1s; /* Retraso para el primer cometa */
+}
+
+.shooting-star-2 {
+    width: 110px; /* Tamaño del segundo cometa */
+    top: -20%;
+    left: -30%;
+    animation-delay: 4s; /* Retraso para el segundo cometa */
+}
+
+.shooting-star-3 {
+    width: 95px; /* Tamaño del tercer cometa */
+    top: -5%;
+    left: -5%;
+    animation-delay: 7s; /* Retraso para el tercer cometa */
+}
+
+.message-container {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    max-width: 80%;
+}
+
+.message-container h1 {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #ffd700;
+    animation: glow-text 2s infinite alternate;
+}
+
+.message-container p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+.sunflower-bouquet {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background-image: url('image/—Pngtree—sunflower\ bouquet\ clipart\ bouquet\ of_12151645.png'); /* Asegúrate de que esta imagen esté en la misma carpeta */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 5;
+    animation: float-up 5s infinite ease-in-out alternate;
+}
+
+/* Animations */
+@keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+@keyframes shoot {
+    0% { transform: translate(-100%, -100%) rotate(45deg); opacity: 0; } /* Empieza fuera de la esquina superior izquierda */
+    10% { opacity: 1; } /* Se vuelve visible rápidamente */
+    90% { opacity: 1; } /* Permanece visible la mayor parte del trayecto */
+    100% { transform: translate(100vw, 100vh) rotate(45deg); opacity: 0; } /* Termina fuera de la esquina inferior derecha */
+}
+
+@keyframes glow-text {
+    0% { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ffd700; }
+    100% { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ffd700; }
+}
+
+@keyframes float-up {
+    0% { transform: translateX(-50%) translateY(0); }
+    100% { transform: translateX(-50%) translateY(-20px); }
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .message-container {
+        top: 5%;
+    }
+
+    .message-container h1 {
+        font-size: 1.8em;
+    }
+
+    .message-container p {
+        font-size: 1em;
+    }
+
+    .sunflower-bouquet {
+        width: 200px;
+        height: 200px;
+    }
+}
